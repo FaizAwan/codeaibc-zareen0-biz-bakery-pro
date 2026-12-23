@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Checkout · Crumb & Co.</title>
+<meta name="description" content="Crumb & Co. is a neighbourhood bakery in Lahore: slow sourdough, celebration cakes and brunch boxes, delivered same day.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Young+Serif&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="checkout">
+<main>
+<section class="page-hero"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span>Checkout</span></nav><h1 style="font-size:clamp(2.2rem,5vw,3.4rem)">Your order</h1></div></section>
+<section class="section" style="padding-top:40px"><div class="wrap">
+  <div class="stepper"><span class="on"><b>1</b>Bag</span><i></i><span class="on"><b>2</b>Delivery and payment</span><i></i><span><b>3</b>Confirm on WhatsApp</span></div>
+  <div class="checkout">
+    <div>
+      <div class="panel-card"><h3>In your bag</h3><div id="lines"></div></div>
+      <div class="panel-card"><h3>Delivery details</h3>
+        <form class="form" id="addr" novalidate>
+          <label data-req>Full name<input class="field" name="name" autocomplete="name"><span class="err">Please enter your name</span></label>
+          <label data-req>Phone<input class="field" name="phone" type="tel" placeholder="0300 1234567" autocomplete="tel"><span class="err">Please enter a valid phone</span></label>
+          <label data-req class="full">Street address<input class="field" name="street" autocomplete="street-address"><span class="err">Please enter your address</span></label>
+          <label data-req>Area<select class="field" name="area" style="width:100%"><option value="">Choose area</option><option>Gulberg</option><option>DHA</option><option>Model Town</option><option>Johar Town</option><option>Bahria Town</option><option>Cantt</option><option>Other</option></select><span class="err">Please choose an area</span></label>
+          <label>City<input class="field" value="Lahore" disabled></label>
+          <div class="full"><b style="font-size:.9rem">Delivery day</b><div class="slots" id="days" style="margin-top:8px"></div></div>
+          <div class="full"><b style="font-size:.9rem">Time window</b><div class="slots" id="slots" style="margin-top:8px"></div></div>
+          <label class="full">Note for the baker (optional)<textarea class="field" name="note" rows="2" placeholder="Gate code, gift note, allergies…"></textarea></label>
+        </form></div>
+      <div class="panel-card"><h3>Payment</h3><div class="pay-opts">
+        <label><input type="radio" name="pay" value="Cash on delivery" checked><span><b>Cash on delivery</b><br><small class="muted">Pay the rider when your order arrives</small></span></label>
+        <label><input type="radio" name="pay" value="JazzCash / Easypaisa"><span><b>JazzCash or Easypaisa</b><br><small class="muted">We send the account number on WhatsApp</small></span></label>
+        <label><input type="radio" name="pay" value="Bank transfer"><span><b>Bank transfer</b><br><small class="muted">Share the receipt on WhatsApp</small></span></label></div></div>
+    </div>
+    <aside class="summary"><div class="panel-card"><h3>Summary</h3>
+      <form id="coupon" style="display:flex;gap:8px;margin-bottom:14px"><input class="field" id="code" placeholder="Discount code (try CRUMB10)" aria-label="Discount code"><button class="btn sm dark">Apply</button></form>
+      <div class="sumrow"><span>Subtotal</span><span id="sSub"></span></div><div class="sumrow"><span>Discount</span><span id="sDisc"></span></div><div class="sumrow"><span>Delivery</span><span id="sShip"></span></div><div class="sumrow total"><span>Total</span><span id="sTot"></span></div>
+      <button class="btn block" id="place" style="margin-top:18px">Place order on WhatsApp</button>
+      <p class="muted" style="font-size:.85rem;margin-top:12px">Your order opens in WhatsApp with every detail filled in. Send it and we confirm within minutes.</p></div>
+      <div class="panel-card" id="done" hidden style="background:#e3ecdc"><h3>Almost done</h3><p>Send the WhatsApp message to confirm. Keep your phone near; our rider calls before arriving.</p></div></aside>
+  </div>
+</div></section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

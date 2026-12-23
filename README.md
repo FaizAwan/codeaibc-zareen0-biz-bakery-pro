@@ -1,2 +1,5 @@
-# codeaibc-zareen0-biz-bakery-pro
-Crumb &amp; Co. Bakery (Pro) by Zareen
+# Crumb & Co. Bakery (Pro)
+
+Built by **Zareen** with CodeAIBC Studio.
+
+Live website: https://codeaibc.commandercity.org/zareen0/biz-bakery-pro/

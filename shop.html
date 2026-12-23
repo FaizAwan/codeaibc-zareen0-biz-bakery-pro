@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shop · Crumb & Co.</title>
+<meta name="description" content="Crumb & Co. is a neighbourhood bakery in Lahore: slow sourdough, celebration cakes and brunch boxes, delivered same day.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Young+Serif&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="shop">
+<main>
+<section class="page-hero"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span>Shop</span></nav><h1 id="title" style="font-size:clamp(2.2rem,5vw,3.6rem)">The whole counter</h1><p class="lead">Cakes, breads, pastries and boxes, baked every morning in Gulberg.</p></div></section>
+<section class="section" style="padding-top:40px"><div class="wrap shop">
+  <aside class="filters" aria-label="Filters">
+    <div style="display:flex;justify-content:space-between;align-items:center"><h3>Filters</h3><button class="muted" id="resetF" style="text-decoration:underline">Reset</button></div>
+    <div><h4>Category</h4><div id="fcats"></div></div>
+    <div><h4>Dietary</h4><div id="fdiet"></div></div>
+    <div><h4>Max price: <span id="fmaxv"></span></h4><input type="range" id="fmax" min="400" max="6000" step="100" value="6000" aria-label="Maximum price"><div style="display:flex;justify-content:space-between"><small>Rs 400</small><small>Rs 6,000</small></div></div>
+    <div><h4>Offers</h4><label><span><input type="checkbox" id="fsale">On sale only</span></label></div>
+    <div class="panel-card" style="background:var(--cream);padding:18px"><b>Need a custom cake?</b><p class="muted" style="font-size:.9rem;margin:6px 0 12px">Send a photo and your date. We reply with a price in an hour.</p><a class="btn sm" href="contact.html">Ask us</a></div>
+  </aside>
+  <div>
+    <div class="toolbar"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="btn sm ghost filter-toggle" id="openFilters">Filters</button><span class="muted" id="count"></span></div>
+      <div class="right"><input class="field" id="sq" placeholder="Search in shop" style="width:190px" aria-label="Search in shop">
+        <select class="field" id="sort" aria-label="Sort"><option value="pop">Most popular</option><option value="rate">Top rated</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="az">Name A–Z</option></select>
+        <div class="view-toggle"><button class="on" data-view="grid" aria-label="Grid view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><rect x="13" y="13" width="7" height="7"/></svg></button><button data-view="list" aria-label="List view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></div></div></div>
+    <div class="active-filters" id="chips"></div>
+    <div class="grid" id="sgrid"></div>
+    <nav class="pager" id="pager" aria-label="Pages"></nav>
+  </div>
+</div></section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
